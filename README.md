@@ -2,12 +2,42 @@
 
 Two independent [Agent Skills](https://agentskills.io/) for debugging card payments. Each works on its own, responds in the user's language and includes an offline Python utility. [Panduan bahasa Indonesia](#bahasa-indonesia).
 
-| Skill | Try this in Codex |
+| Skill on skills.sh | Try this in any agent |
 | --- | --- |
-| [EMV](emv/SKILL.md) | `$emv Inspect 770982020000940408010100 and locate the first broken TLV boundary.` |
-| [ISO 8583](iso8583/SKILL.md) | `$iso8583 Decode A0200000000000000400000000000000 and explain where the data starts after the binary maps.` |
+| [EMV](https://skills.sh/jumadi59/payment-skills/emv) | `Use the emv skill to inspect 770982020000940408010100 and locate the first broken TLV boundary.` |
+| [ISO 8583](https://skills.sh/jumadi59/payment-skills/iso8583) | `Use the iso8583 skill to decode A0200000000000000400000000000000 and explain where the data starts after the binary maps.` |
 
-## Install in Codex
+## Install with skills.sh
+
+Open a terminal in your project and run the [skills CLI](https://skills.sh/jumadi59/payment-skills) with Node.js 22.20+.
+
+```sh
+npx skills add jumadi59/payment-skills --skill emv iso8583
+```
+
+To target specific agents, pass their IDs after `--agent`. Keep one skill name to install only that skill. Use `--global` instead of `--project` for a user-wide install.
+
+```sh
+npx skills add jumadi59/payment-skills --project --skill emv iso8583 --agent claude-code cursor codex --copy
+npx skills list
+```
+
+| Agent | CLI ID |
+| --- | --- |
+| Claude Code | `claude-code` |
+| Cursor | `cursor` |
+| Codex | `codex` |
+| GitHub Copilot | `github-copilot` |
+| Gemini CLI | `gemini-cli` |
+| OpenCode | `opencode` |
+| Windsurf | `windsurf` |
+| Cline | `cline` |
+
+Project installation was checked with skills CLI 1.13.1 for these eight targets. Agent features vary by version. Ask by skill name, or use `/emv` and `/iso8583` in Claude Code or `$emv` and `$iso8583` in Codex. If your agent cannot run Python, you can still use the written guides and run the helpers separately.
+
+For other [Agent Skills clients](https://github.com/vercel-labs/skills/blob/main/docs/agents.md), use the corresponding CLI ID or copy the complete [emv](emv/) and [iso8583](iso8583/) folders to the client's skills directory.
+
+## Manual and built-in installation in Codex
 
 [Download the ZIP](https://github.com/jumadi59/payment-skills/archive/refs/heads/main.zip) and extract it. Copy either or both folders, **emv** and **iso8583**, directly into `~/.agents/skills/` for your user or `.agents/skills/` in a project. Create the destination if needed. On Windows the user directory is `%USERPROFILE%\.agents\skills\`. Keep each folder intact, for example `~/.agents/skills/emv/SKILL.md`. Restart Codex if the skills do not appear.
 
@@ -38,6 +68,18 @@ The TLV utility inspects unpadded, definite-length objects. The bitmap utility e
 ## Bahasa Indonesia
 
 Pilih **emv** untuk menelusuri transaksi kartu chip, APDU dan tag EMV. Pilih **iso8583** untuk memeriksa bitmap, panjang field dan alur komunikasi dengan host. Keduanya bisa digunakan bersama untuk memeriksa DE55.
+
+Untuk memasang keduanya melalui [skills.sh](https://skills.sh/jumadi59/payment-skills), jalankan perintah berikut di folder proyek. Gunakan Node.js 22.20 atau lebih baru.
+
+```sh
+npx skills add jumadi59/payment-skills --skill emv iso8583
+```
+
+Tambahkan `--agent` dan ID agen dari [tabel instalasi](#install-with-skillssh) bila ingin memilih agen tertentu, misalnya `--agent claude-code cursor`. Setelah terpasang, coba minta agen menjalankan tugas berikut.
+
+> Gunakan skill iso8583 untuk memeriksa bitmap 3020000000000200, lalu gunakan skill emv untuk memeriksa isi DE55 sintetis 9F02060000000012505F2A020360.
+
+Jika ingin memasang secara manual di Codex, ikuti langkah berikut.
 
 1. [Unduh ZIP](https://github.com/jumadi59/payment-skills/archive/refs/heads/main.zip) dan ekstrak.
 2. Salin folder `emv` atau `iso8583`, atau keduanya, ke `%USERPROFILE%\.agents\skills\` di Windows atau `~/.agents/skills/` di macOS dan Linux. Pastikan file `SKILL.md` ada langsung di dalam masing-masing folder skill.
