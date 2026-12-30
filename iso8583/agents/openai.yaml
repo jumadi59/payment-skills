@@ -1,0 +1,4 @@
+interface:
+  display_name: "ISO 8583"
+  short_description: "Check ISO 8583 bitmaps, field packing and host flows"
+  default_prompt: "Use $iso8583 to verify this test bitmap and trace field offsets against my host profile."

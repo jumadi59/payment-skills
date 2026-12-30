@@ -1,0 +1,4 @@
+interface:
+  display_name: "EMV"
+  short_description: "Inspect EMV tags, transaction flows and DE55 data"
+  default_prompt: "Use $emv to check this synthetic DE55 for tag boundaries and explain what still needs a kernel profile."
