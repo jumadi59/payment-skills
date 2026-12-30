@@ -86,6 +86,18 @@ class IntegrationTests(unittest.TestCase):
         self.assertIn("@0 9F02 len=6 end=9", rows[0])
         self.assertIn("@9 5F2A len=2 end=14", rows[1])
 
+    def test_de55_ascii_hex_in_binary_profile(self):
+        # A display conversion at the terminal adapter doubles the wire length.
+        displayed = b"9F02060000000012505F2A020360"
+        prefix = b"014"
+        end = int(prefix)
+        self.assertEqual(len(displayed[end:]), 14)
+        with self.assertRaises(ValueError):
+            inspect_tlv(displayed[:end].hex().encode())
+        binary = bytes.fromhex(displayed.decode("ascii"))
+        self.assertEqual(len(binary), end)
+        self.assertEqual(len(inspect_tlv(binary.hex().encode())), 2)
+
     def test_cli_errors_do_not_echo_input(self):
         for args in (["emv/scripts/tlv.py"], ["iso8583/scripts/bitmap.py", "decode"],
                      ["iso8583/scripts/bitmap.py", "encode"]):

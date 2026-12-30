@@ -1,12 +1,16 @@
 ---
 name: iso8583
-description: Implement, inspect or debug ISO 8583 payment messages, MTIs, bitmaps, data elements, LLVAR and LLLVAR packing, DE55 framing, host timeouts and reversals. Use for EDC or switch integration, termasuk cek bitmap, paket ISO dan transaksi timeout.
+description: Implement or debug ISO 8583 MTIs, bitmaps, LLVAR, LLLVAR, DE55, timeouts and reversals. Trace EDC or mPOS callbacks to host messages on PAX, SUNMI, Newland, NEXGO, TOPWISE, Ingenico, Verifone and other terminals. Use for cek bitmap, paket ISO and transaksi timeout.
 license: MIT
 ---
 
 # ISO 8583
 
 Reply in the user's language. Use the relevant edition, network profile, message direction and packager configuration as the wire contract. For a generic explanation or bitmap exercise, state the assumed convention and proceed. For a missing field definition, stop assigning offsets at that field and request only the relevant sanitized definition.
+
+## Trace a device integration
+
+When a terminal brand, SDK or reader is involved, consult [EDC to host checks](references/edc-vendors.md). Identify who packs the ISO message and who completes EMV. Show the first divergence between device output, application mapping and host framing. If a managed payment app owns the host exchange, use its documented transaction status interface. Skip vendor routing for a pure bitmap exercise.
 
 ## Trace the wire format
 

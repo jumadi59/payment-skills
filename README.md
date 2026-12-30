@@ -7,6 +7,16 @@ Two independent [Agent Skills](https://agentskills.io/) for debugging card payme
 | [EMV](https://skills.sh/jumadi59/payment-skills/emv) | `Use the emv skill to inspect 770982020000940408010100 and locate the first broken TLV boundary.` |
 | [ISO 8583](https://skills.sh/jumadi59/payment-skills/iso8583) | `Use the iso8583 skill to decode A0200000000000000400000000000000 and explain where the data starts after the binary maps.` |
 
+## EDC and mPOS vendors
+
+Start with the [EMV device guide](emv/references/edc-vendors.md) for a stalled reader or kernel. Use the [ISO 8583 handoff guide](iso8583/references/edc-vendors.md) when the application builds a message, receives a host reply or loses the reader connection.
+
+The guides cover 21 vendors across 25 integration paths. PAX, Newland, TOPWISE and ANFU have separate entries for integrated terminals and external readers. The other entries cover SUNMI, NEXGO, Ingenico, Verifone, Urovo, WizarPOS, Centerm, FEITIAN, Telpo, Wiseasy, Kozen, SmartPeak, NEWPOS, Tianyu, Sunyard, VENDOTEK and BBPOS.
+
+Include the model, SDK version if known, insert or tap, and the last observed event. For example, ask “On SUNMI PayLib V2, the host approved a test sale after onOnlineProc but onTransResult never arrived. Which callback and session checks come first?”
+
+These are diagnostic guides. Check API names against your SDK release and field mappings against your host profile. No vendor SDK, device certification or hardware test results are included.
+
 ## Install with skills.sh
 
 Open a terminal in your project and run the [skills CLI](https://skills.sh/jumadi59/payment-skills) with Node.js 22.20+.
@@ -21,6 +31,8 @@ To target specific agents, pass their IDs after `--agent`. Keep one skill name t
 npx skills add jumadi59/payment-skills --project --skill emv iso8583 --agent claude-code cursor codex --copy
 npx skills list
 ```
+
+For an existing project installation managed by the skills CLI, run `npx skills update emv iso8583 --project` in that project. For a manual installation, replace the two skill folders with the latest copies after saving any local edits.
 
 | Agent | CLI ID |
 | --- | --- |
@@ -68,6 +80,13 @@ The TLV utility inspects unpadded, definite-length objects. The bitmap utility e
 ## Bahasa Indonesia
 
 Pilih **emv** untuk menelusuri transaksi kartu chip, APDU dan tag EMV. Pilih **iso8583** untuk memeriksa bitmap, panjang field dan alur komunikasi dengan host. Keduanya bisa digunakan bersama untuk memeriksa DE55.
+
+Kedua skill sudah memuat panduan untuk 21 vendor. Sebutkan merek, model, versi SDK bila diketahui, cara baca kartu, dan gejala terakhir. Contoh pertanyaan berdasarkan vendor berikut menggunakan skenario uji.
+
+- **PAX** — “Di A920 dengan DAL dan ClssEntryApi, insert berhasil tetapi DE55 kosong saat tap. Bagaimana memeriksa kernel yang dipilih dan panjang TLV?”
+- **SUNMI** — “Di PayLib V2, host sudah menyetujui transaksi tetapi onTransResult belum muncul. Apa yang perlu dicek setelah onOnlineProc?”
+- **Newland** — “Di mPOS ME SDK, koneksi putus saat second issuance setelah respons host. Bagaimana memastikan status transaksi tanpa mengirim ulang sale?”
+- **TOPWISE** — “Di T1, aplikasi memakai transaction manager dan membaca tag lewat AIDL. Bagaimana melacak tag ganda di DE55?”
 
 Untuk memasang keduanya melalui [skills.sh](https://skills.sh/jumadi59/payment-skills), jalankan perintah berikut di folder proyek. Gunakan Node.js 22.20 atau lebih baru.
 

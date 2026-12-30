@@ -1,12 +1,16 @@
 ---
 name: emv
-description: Analyze EMV chip payment flows, contact or contactless kernel outcomes, APDUs, BER-TLV, DOLs and ICC data in DE55. Use for EDC integration, test design and debugging, including analisis tag EMV, transaksi kartu chip and gagal tap.
+description: Diagnose EMV chip and contactless flows, kernel callbacks, APDUs, BER-TLV, DOLs and DE55. Use for EDC or mPOS integration, gagal tap and transaksi kartu chip on PAX, SUNMI, Newland, NEXGO, TOPWISE, Ingenico, Verifone, Telpo, Urovo, WizarPOS and other payment terminals.
 license: MIT
 ---
 
 # EMV
 
 Respond in the user's language. For a conceptual question, explain the relevant stage directly. For an integration problem, identify the interface, kernel or application profile, transaction phase and first unexpected observation. Label assumptions if the version or profile is unknown.
+
+## Identify the terminal
+
+For a vendor, model, SDK symbol or device-specific failure, use [EDC and mPOS diagnostics](references/edc-vendors.md). Match the installed SDK and integration mode before selecting a branch. State the evidence, last confirmed event and next observable check for that device. Skip the vendor lookup for a standalone TLV question.
 
 ## Inspect a trace
 
